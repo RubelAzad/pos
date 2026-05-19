@@ -268,7 +268,8 @@ class ProductController extends Controller
                     return $product;
                 })
                 ->editColumn('image', function ($row) {
-                    return '<div style="display: flex;"><img src="'.$row->image_url.'" alt="Product image" class="product-thumbnail-small"></div>';
+                    $default = request()->root() . '/img/default.png';
+                    return '<div style="display:flex;align-items:center;justify-content:center;"><img src="'.$row->image_url.'" alt="Product image" class="product-thumbnail-small" onerror="this.onerror=null;this.src=\''.$default.'\'"></div>';
                 })
                 ->editColumn('type', '@lang("lang_v1." . $type)')
                 ->addColumn('mass_delete', function ($row) {

@@ -31,13 +31,16 @@ class Product extends Model
      */
     public function getImageUrlAttribute()
     {
+        // request()->root() uses the actual browser URL, not the hardcoded APP_URL
+        $base = app()->runningInConsole()
+            ? rtrim(config('app.url'), '/')
+            : request()->root();
+
         if (! empty($this->image)) {
-            $image_url = asset('/uploads/img/'.rawurlencode($this->image));
-        } else {
-            $image_url = asset('/img/default.png');
+            return $base . '/uploads/img/' . rawurlencode($this->image);
         }
 
-        return $image_url;
+        return $base . '/img/default.png';
     }
 
     /**
@@ -196,7 +199,7 @@ class Product extends Model
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeForLocation($query, $location_id)
+    public function scopeForLocation($query, int $location_id)
     {
         return $query->where(function ($q) use ($location_id) {
             $q->whereHas('product_locations', function ($query) use ($location_id) {

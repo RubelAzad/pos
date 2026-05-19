@@ -798,6 +798,9 @@ table.ajax_view tbody tr{
 .product-thumbnail-small{
     height: 50px;
     width: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #f4f4f4;
 }
 
 table.table-text-center td, table.table-text-center th{
