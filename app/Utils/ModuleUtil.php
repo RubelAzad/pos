@@ -115,93 +115,29 @@ class ModuleUtil extends Util
      */
     public function isSubscribed($business_id)
     {
-        if ($this->isSuperadminInstalled()) {
-            $package = \Modules\Superadmin\Entities\Subscription::active_subscription($business_id);
-
-            if (empty($package)) {
-                return false;
-            }
-        }
-
         return true;
     }
 
-    /**
-     * This function checks if a business has
-     *
-     * @param  int  $business_id
-     * @param  string  $permission
-     * @param  string  $callback_function = null
-     * @return bool
-     */
     public function hasThePermissionInSubscription($business_id, $permission, $callback_function = null)
     {
-        if ($this->isSuperadminInstalled()) {
-            if (auth()->user()->can('superadmin')) {
-                return true;
-            }
-
-            $package = \Modules\Superadmin\Entities\Subscription::active_subscription($business_id);
-
-            if (empty($package)) {
-                return false;
-            } elseif (isset($package['package_details'][$permission])) {
-                if (! is_null($callback_function)) {
-                    $obj = new ModuleUtil();
-                    $permissions = $obj->getModuleData($callback_function);
-
-                    $permission_formatted = [];
-                    foreach ($permissions as $per) {
-                        foreach ($per as $details) {
-                            $permission_formatted[$details['name']] = $details['label'];
-                        }
-                    }
-
-                    if (isset($permission_formatted[$permission])) {
-                        return $package['package_details'][$permission];
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return $package['package_details'][$permission];
-                }
-            } else {
-                return false;
-            }
-        }
-
         return true;
     }
 
-    /**
-     * Returns the name of view used to display for subscription expired.
-     *
-     * @return string
-     */
     public static function expiredResponse($redirect_url = null)
     {
-        $response_array = ['success' => 0,
-            'msg' => __(
-                'superadmin::lang.subscription_expired_toastr',
-                ['app_name' => config('app.name'),
-                    'subscribe_url' => action([\Modules\Superadmin\Http\Controllers\SubscriptionController::class, 'index']),
-                ]
-            ),
-        ];
+        $response_array = ['success' => 0, 'msg' => __('messages.something_went_wrong')];
 
         if (request()->ajax()) {
             if (request()->wantsJson()) {
                 return $response_array;
             } else {
-                return view('superadmin::subscription.subscription_expired_modal');
+                return response()->json($response_array);
             }
         } else {
             if (is_null($redirect_url)) {
-                return back()
-                    ->with('status', $response_array);
+                return back()->with('status', $response_array);
             } else {
-                return redirect($redirect_url)
-                    ->with('status', $response_array);
+                return redirect($redirect_url)->with('status', $response_array);
             }
         }
     }
