@@ -94,9 +94,8 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             ['layouts.*'],
             function ($view) {
-                if (isAppInstalled()) {
-                    $keys = ['additional_js', 'additional_css'];
-                    $__system_settings = System::getProperties($keys, true);
+                $keys = ['additional_js', 'additional_css'];
+                $__system_settings = System::getProperties($keys, true);
 
                     //Get js,css from modules
                     $moduleUtil = new ModuleUtil;

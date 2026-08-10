@@ -19,11 +19,7 @@ return new class extends Migration
             $table->text('value')->nullable();
         });
 
-        $version = config('author.app_version');
 
-        DB::table('system')->insert(
-            ['key' => 'db_version', 'value' => $version]
-        );
     }
 
     /**
